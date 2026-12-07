@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "ClanConfig": {
+      "title": "ClanConfig",
+      "description": "Configuración diaria y cabecera del clan Minecraft",
+      "type": "object",
+      "properties": {
+        "serverIp": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "discordInvite": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "heroTitle": { "type": "string", "minLength": 4, "maxLength": 100 },
+        "heroSubtitle": { "type": "string", "minLength": 4, "maxLength": 180 },
+        "dailyChallengeTitle": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "dailyChallengeReward": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "dailyChallengeDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "activeMembersCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "serverIp",
+        "discordInvite",
+        "heroTitle",
+        "heroSubtitle",
+        "dailyChallengeTitle",
+        "dailyChallengeReward",
+        "dailyChallengeDate",
+        "activeMembersCount",
+        "updatedAt"
+      ]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Torneo competitivo oficial del clan",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["PvP / UHC", "Construcción", "Técnico"], "maxLength": 24 },
+        "status": { "type": "string", "enum": ["Inscripciones abiertas", "En curso", "Próximamente", "Finalizado"], "maxLength": 30 },
+        "dateLabel": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "startDateIso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "format": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "prize": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "maxTeams": { "type": "integer" },
+        "description": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "imagePath": { "type": "string", "maxLength": 160 },
+        "bracketSummary": { "type": "string", "maxLength": 240 },
+        "bracket": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "status",
+        "dateLabel",
+        "startDateIso",
+        "format",
+        "prize",
+        "maxTeams",
+        "description",
+        "updatedAt"
+      ]
+    },
+    "TournamentRegistration": {
+      "title": "TournamentRegistration",
+      "description": "Inscripción de escuadra en un torneo",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "teamName": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "captainIgn": { "type": "string", "pattern": "^[a-zA-Z0-9_]{3,16}$", "maxLength": 16 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "teamName", "captainIgn", "ownerUid", "createdAt"]
+    },
+    "ClanProject": {
+      "title": "ClanProject",
+      "description": "Proyecto comunitario de construcción con progreso de materiales",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "items", "updatedAt"]
+    },
+    "ClanRule": {
+      "title": "ClanRule",
+      "description": "Capítulo oficial del reglamento del clan",
+      "type": "object",
+      "properties": {
+        "chapter": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "category": { "type": "string", "enum": ["Convivencia", "PvP", "Técnico", "Integridad"], "maxLength": 24 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 280 },
+        "sanction": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "details": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chapter", "category", "title", "summary", "sanction", "details", "updatedAt"]
+    },
+    "ModPolicy": {
+      "title": "ModPolicy",
+      "description": "Política de compatibilidad de mod o cliente",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "verdict": { "type": "string", "enum": ["Permitido", "Limitado en Torneo", "Prohibido"], "maxLength": 24 },
+        "note": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "verdict", "note", "updatedAt"]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "Publicación de estrategia, ingeniería o crónica en el foro del clan",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorIgn": { "type": "string", "pattern": "^[a-zA-Z0-9_]{3,16}$", "maxLength": 16 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Crónica", "Estrategia", "Ingeniería"], "maxLength": 24 },
+        "body": { "type": "string", "minLength": 8, "maxLength": 1000 },
+        "replies": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorIgn", "role", "title", "category", "body", "replies", "createdAt"]
+    },
+    "ClanMember": {
+      "title": "ClanMember",
+      "description": "Perfil público de miembro del clan",
+      "type": "object",
+      "properties": {
+        "ign": { "type": "string", "pattern": "^[a-zA-Z0-9_]{3,16}$", "maxLength": 16 },
+        "role": { "type": "string", "enum": ["Comandante", "Oficial", "Ingeniero", "Constructor", "Vanguardia"], "maxLength": 24 },
+        "squad": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "level": { "type": "integer" },
+        "specialty": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Conectado", "Desconectado"], "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ign", "role", "squad", "level", "specialty", "status", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Datos de contacto privados del jugador (Discord y correo)",
+      "type": "object",
+      "properties": {
+        "discord": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["discord", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Documento marcador de rol administrador por UID",
+      "type": "object",
+      "properties": {
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["createdAt"]
+    },
+    "AdminEmailRecord": {
+      "title": "AdminEmailRecord",
+      "description": "Administrador autorizado por correo electrónico verificado",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "label", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/clanConfig/{configId}": {
+      "schema": { "$ref": "#/entities/ClanConfig" },
+      "description": "Configuración general y reto diario del clan"
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Torneos activos y programados del clan"
+    },
+    "/tournaments/{tournamentId}/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/TournamentRegistration" },
+      "description": "Escuadras inscritas en cada torneo"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ClanProject" },
+      "description": "Proyectos comunitarios de construcción con inventario de recursos"
+    },
+    "/rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/ClanRule" },
+      "description": "Capítulos del reglamento oficial del clan"
+    },
+    "/mods/{modId}": {
+      "schema": { "$ref": "#/entities/ModPolicy" },
+      "description": "Políticas de mods y clientes permitidos/prohibidos"
+    },
+    "/forumPosts/{postId}": {
+      "schema": { "$ref": "#/entities/ForumPost" },
+      "description": "Publicaciones del tablón del clan"
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ClanMember" },
+      "description": "Directorio público de miembros y escuadras"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Información privada de contacto de cada usuario"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Registro de administradores autorizados por UID"
+    },
+    "/adminEmails/{email}": {
+      "schema": { "$ref": "#/entities/AdminEmailRecord" },
+      "description": "Lista de administradores autorizados por correo Google verificado"
+    }
+  }
+}

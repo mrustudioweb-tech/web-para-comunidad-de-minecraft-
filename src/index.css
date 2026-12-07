@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --shader-primary: #f59e0b;
+  --shader-primary-soft: rgba(245, 158, 11, 0.22);
+  --shader-glow: rgba(245, 158, 11, 0.32);
+  --shader-secondary: #d97706;
+  --shader-beam: rgba(251, 191, 36, 0.11);
+}
+
+[data-ambiance="soul"] {
+  --shader-primary: #2dd4bf;
+  --shader-primary-soft: rgba(45, 212, 191, 0.2);
+  --shader-glow: rgba(45, 212, 191, 0.28);
+  --shader-secondary: #0d9488;
+  --shader-beam: rgba(45, 212, 191, 0.1);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #1c1f24;
+  color: #e6edf3;
+  letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minecraft Stone Brick Pillar Pattern */
+.mc-stone-bricks {
+  background-color: #2f343c;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.45) 2px, transparent 2px),
+    linear-gradient(to bottom, transparent 22px, rgba(0, 0, 0, 0.5) 22px, rgba(0, 0, 0, 0.5) 24px, transparent 24px);
+  background-size: 48px 24px;
+}
+
+/* Minecraft Oak Plank Bar */
+.mc-oak-plank {
+  background: linear-gradient(180deg, #6b4c2d 0%, #563c22 52%, #47301a 100%);
+  border-top: 2px solid #8a653f;
+  border-bottom: 2px solid #2c1c0d;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 199, 0.16);
+}
+
+/* Dark Deepslate Panel Frame */
+.mc-panel {
+  background-color: #262a31;
+  border: 2px solid #14171c;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 10px 24px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Obsidian & Gold Tournament Panel Frame */
+.mc-obsidian-frame {
+  background: linear-gradient(180deg, #1b1526 0%, #13111c 100%);
+  border: 2px solid #3c2a56;
+  box-shadow:
+    inset 0 0 0 2px #140f1d,
+    inset 0 2px 0 rgba(192, 132, 252, 0.25),
+    0 10px 26px -12px rgba(0, 0, 0, 0.9);
+}
+
+/* Aged Parchment Scroll Card for Rules */
+.mc-parchment {
+  background: linear-gradient(180deg, #ead8b5 0%, #dcc396 100%);
+  color: #2a1d10;
+  border: 2px solid #75532f;
+  box-shadow:
+    inset 0 0 24px rgba(120, 74, 28, 0.18),
+    inset 0 2px 0 rgba(255, 250, 235, 0.65);
+}
+
+/* Authentic Recessed Minecraft Inventory Slot */
+.mc-slot {
+  background-color: #8b8b8b;
+  border-top: 2px solid #373737;
+  border-left: 2px solid #373737;
+  border-right: 2px solid #e2e2e2;
+  border-bottom: 2px solid #e2e2e2;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.mc-slot-dark {
+  background-color: #363a42;
+  border-top: 2px solid #1b1e23;
+  border-left: 2px solid #1b1e23;
+  border-right: 2px solid #59606c;
+  border-bottom: 2px solid #59606c;
+}
+
+/* 3D Beveled Minecraft GUI Buttons */
+.mc-btn-stone {
+  background: linear-gradient(180deg, #5c636e 0%, #484e57 100%);
+  border-top: 2px solid #7f8896;
+  border-left: 2px solid #7f8896;
+  border-right: 2px solid #262a30;
+  border-bottom: 3px solid #202429;
+  color: #f8fafc;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+}
+.mc-btn-stone:hover {
+  background: linear-gradient(180deg, #69717d 0%, #525963 100%);
+}
+.mc-btn-stone-active {
+  background: linear-gradient(180deg, #755736 0%, #5c4226 100%);
+  border-top: 2px solid #a67c52;
+  border-left: 2px solid #a67c52;
+  border-right: 2px solid #2f1f10;
+  border-bottom: 3px solid #26180b;
+  color: #fef3c7;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.mc-btn-gold {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  border-top: 2px solid #fde68a;
+  border-left: 2px solid #fde68a;
+  border-right: 2px solid #92400e;
+  border-bottom: 3px solid #78350f;
+  color: #1f1304;
+}
+.mc-btn-gold:hover {
+  filter: brightness(1.07);
+}
+
+.mc-btn-diamond {
+  background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%);
+  border-top: 2px solid #a5f3fc;
+  border-left: 2px solid #a5f3fc;
+  border-right: 2px solid #075985;
+  border-bottom: 3px solid #0c4a6e;
+  color: #062130;
+}
+.mc-btn-diamond:hover {
+  filter: brightness(1.07);
+}
+
+.mc-btn-emerald {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  border-top: 2px solid #86efac;
+  border-left: 2px solid #86efac;
+  border-right: 2px solid #14532d;
+  border-bottom: 3px solid #052e16;
+  color: #052410;
+}
+.mc-btn-emerald:hover {
+  filter: brightness(1.07);
+}
+
+/* Enchantment Glint Shimmer (Compositor-only transform/opacity) */
+.enchant-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.enchant-glint::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(168, 85, 247, 0.18) 45%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(56, 189, 248, 0.16) 55%,
+    transparent 65%
+  );
+  transform: translateX(-110%) rotate(8deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.enchant-glint:hover::after,
+.enchant-glint:focus-visible::after {
+  transform: translateX(110%) rotate(8deg);
+}
+
+/* Volumetric Torchlight / Soul Lantern Aura */
+.torch-aura {
+  background: radial-gradient(circle at center, var(--shader-glow) 0%, transparent 70%);
+  animation: torchFlicker 3.6s ease-in-out infinite;
+}
+
+@keyframes torchFlicker {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Redstone Dust Circuit Pulse */
+.redstone-wire {
+  background: linear-gradient(90deg, #991b1b 0%, #ef4444 50%, #991b1b 100%);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
+}
+
+.shader-godrays {
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 0%, var(--shader-glow), transparent 70%),
+    linear-gradient(125deg, transparent 15%, var(--shader-beam) 28%, transparent 42%);
+  pointer-events: none;
+}
+
+.deepslate-surface {
+  background-color: #1f242b;
+  border: 2px solid #13161b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.deepslate-elevated {
+  background-color: #232830;
+  border: 2px solid #13161b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    0 12px 32px -12px rgba(0, 0, 0, 0.85);
+}
+
+.voxel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enchant-glint::after,
+  .torch-aura {
+    animation: none;
+    transition: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- Classic Isometric Minecraft Grass Block Favicon -->
+  <rect width="32" height="32" rx="4" fill="#181B20" />
+  <!-- Top Grass Face -->
+  <polygon points="16,4 28,10 16,16 4,10" fill="#5D9E3A" />
+  <polygon points="16,5 26,10 16,15 6,10" fill="#6BB842" />
+  <rect x="13" y="8" width="3" height="2" fill="#82D453" />
+  <rect x="17" y="10" width="3" height="2" fill="#4D8A2E" />
+  <!-- Left Dirt + Grass Edge Face -->
+  <polygon points="4,10 16,16 16,28 4,22" fill="#79553A" />
+  <polygon points="4,10 16,16 16,20 4,14" fill="#559134" />
+  <rect x="7" y="14" width="3" height="3" fill="#559134" />
+  <rect x="12" y="17" width="2" height="3" fill="#559134" />
+  <rect x="7" y="20" width="3" height="2" fill="#5E402B" />
+  <rect x="11" y="22" width="3" height="3" fill="#8D6648" />
+  <!-- Right Dirt + Grass Edge Face -->
+  <polygon points="28,10 16,16 16,28 28,22" fill="#5E402B" />
+  <polygon points="28,10 16,16 16,20 28,14" fill="#447A28" />
+  <rect x="18" y="17" width="3" height="3" fill="#447A28" />
+  <rect x="23" y="14" width="2" height="3" fill="#447A28" />
+  <rect x="19" y="22" width="3" height="3" fill="#4A3220" />
+  <rect x="23" y="19" width="2" height="2" fill="#79553A" />
+</svg>
